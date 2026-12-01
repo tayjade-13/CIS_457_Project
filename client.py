@@ -16,10 +16,10 @@ def send_message():
         message = input('Enter message to server: ')
 
         if message == "QUIT":
-            # quit_message = 'Client has disconnected.'
-            # clientSocket.send(quit_message.encode())
+            clientSocket.send(message.encode())
             running = False
             clientSocket.close()
+            running = False
             exit()
             break
 

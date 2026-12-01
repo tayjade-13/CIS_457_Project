@@ -23,13 +23,14 @@ def recieve_message(connectionSocket, addr, client_list):
         try:
             message = connectionSocket.recv(1024).decode()
             client_num = client_list.index((connectionSocket, addr)) + 1
-            print('Client ' + str(client_num) + ': ' + message)
-            #print("\nClient:", message)
-            # if message == 'QUIT':
-            #     print('Client ' + str(client_num) + ' has disconnected.')
-            #     #client_list.remove((connectionSocket, addr))
-            #     connectionSocket.close()
-            #     exit()
+            if message == 'QUIT':
+                print('Client ' + str(client_num) + ' has disconnected.')
+                #client_list.remove((connectionSocket, addr))
+                #connectionSocket.close()
+                #exit()
+                break
+            else:
+                print('Client ' + str(client_num) + ': ' + message)
         except:
             pass
 
@@ -38,7 +39,7 @@ def accept_connections():
     while running:
         connectionSocket, addr = serverSocket.accept()
         client_list.append((connectionSocket, addr))
-        print('Connection established with client ' + str(len(client_list)))
+        print('Client' + str(len(client_list)) + 'joined the chat.')
         receive_thread = threading.Thread(target=recieve_message, args=(connectionSocket, addr, client_list))
         receive_thread.start()
 
