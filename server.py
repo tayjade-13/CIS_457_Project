@@ -25,11 +25,11 @@ def recieve_message(connectionSocket, addr, client_list):
             client_num = client_list.index((connectionSocket, addr)) + 1
             print('Client ' + str(client_num) + ': ' + message)
             #print("\nClient:", message)
-            if message == 'QUIT':
-                print('Client ' + str(client_num) + ' has disconnected.')
-                #client_list.remove((connectionSocket, addr))
-                connectionSocket.close()
-                exit()
+            # if message == 'QUIT':
+            #     print('Client ' + str(client_num) + ' has disconnected.')
+            #     #client_list.remove((connectionSocket, addr))
+            #     connectionSocket.close()
+            #     exit()
         except:
             pass
 
