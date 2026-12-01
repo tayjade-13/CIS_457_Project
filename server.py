@@ -3,51 +3,70 @@ from socket import *
 import threading
 
 serverPort = 12000
-#logPort = 12001
-#logSocket = socket(AF_INET,SOCK_STREAM)
-#logSocket.connect(('localhost',logPort))
 serverSocket = socket(AF_INET,SOCK_STREAM)
 
-# optional line to quickly reuse the same port number, its not required for the project
-# serverSocket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
-
 serverSocket.bind(('localhost',serverPort))
-serverSocket.listen(1)
+serverSocket.listen()
 print('The server is ready to receive.')
 
-connectionSocket, addr = serverSocket.accept()
+client_list = []
+
+#connectionSocket, addr = serverSocket.accept()
+#client_list.append((connectionSocket, addr))
+#print('Connection established with client ' + str(len(client_list)))
 
 running = True
 
-def recieve_message():
+def recieve_message(connectionSocket, addr, client_list):
     global running
     while running:
-        message = connectionSocket.recv(1024).decode()
-        print("\nClient:", message)
+        try:
+            message = connectionSocket.recv(1024).decode()
+            client_num = client_list.index((connectionSocket, addr)) + 1
+            print('Client ' + str(client_num) + ': ' + message)
+            #print("\nClient:", message)
+            if message == 'QUIT':
+                print('Client ' + str(client_num) + ' has disconnected.')
+                #client_list.remove((connectionSocket, addr))
+                connectionSocket.close()
+                exit()
+        except:
+            pass
 
-def send_reply():
-    global running
+def accept_connections():
+    global client_list, running
     while running:
-        reply = input("Enter message to client: ")
+        connectionSocket, addr = serverSocket.accept()
+        client_list.append((connectionSocket, addr))
+        print('Connection established with client ' + str(len(client_list)))
+        receive_thread = threading.Thread(target=recieve_message, args=(connectionSocket, addr, client_list))
+        receive_thread.start()
 
-        if reply == "QUIT":
-            quit_reply = 'Server has disconnected.'
-            #logSocket.send(('Server: ' + quit_reply + '\n').encode())
-            connectionSocket.send(quit_reply.encode())
-            running = False
-            connectionSocket.close()
-            serverSocket.close()
-            #logSocket.close()
-            exit()
 
-        #logSocket.send(('Server: ' + reply + '\n').encode())
-        connectionSocket.send(reply.encode())
+# def send_reply():
+#     global running
+#     while running:
+#         reply = input("Enter message to client: ")
 
-receive = threading.Thread(target=recieve_message)
-send = threading.Thread(target=send_reply)
+#         if reply == "QUIT":
+#             quit_reply = 'Server has disconnected.'
+#             connectionSocket.send(quit_reply.encode())
+#             running = False
+#             connectionSocket.close()
+#             serverSocket.close()
+#             exit()
 
-receive.start()
-send.start()
-receive.join()
-send.join()
+#         print('Server: ' + reply + '\n')
+#         connectionSocket.send(reply.encode())
+
+connections = threading.Thread(target=accept_connections)
+#send = threading.Thread(target=send_reply)
+
+connections.start()
+#send.start()
+connections.join()
+#send.join()
+
+serverSocket.close()
+exit()
 

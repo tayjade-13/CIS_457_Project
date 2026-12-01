@@ -1,8 +1,6 @@
-- Download the server, client, and log files.
-- Open 3 terminals.
-- First, run `python log.py` in the first terminal to display the shared chat log.
-- Next, run `python server.py` in the second terminal.
-- Then, run `python client.py` in the third terminal.
-- Once connection is established, send messages as usual from either the server or client.
-- View all messages in order from the log file.
-- Type QUIT in the client or server terminal to end the chat.
+- Download the server and client files.
+- First, run `python server.py`.
+- Then, split the termial and run `python client.py` as many times as you want.
+- Once any connection is established, send messages from the client.
+- View all messages in order from the server file.
+- Type QUIT in the client terminal to end the chat.
