@@ -6,3 +6,5 @@
 - Type QUIT in the client terminal to end the chat.
 - Private Message = "/msg 2 hello" /msg enables private chat. The number is client number, then message.
 - To connect to a seperate terminal on Mac us - ipconfig getifaddr en0 to get IP. Then enter it when asked for IP. Or us "localhost" for normal use. 
+- FILE = "/file all FILEPATH" /file enables file, all = all clients, enter file path.
+- Received files are saved in project folder --> received files.
