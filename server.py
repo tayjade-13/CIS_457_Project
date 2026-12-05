@@ -79,7 +79,7 @@ def recieve_message(connectionSocket, addr, current_client):
                             relay_file(current_client, target, file_name, file_data)
                 else:
                     full_message = ('Client ' + str(current_client) + ': ' + message)
-                    print (full_message)
+                    #print (full_message)
                     broadcast_message (full_message + '\n')
     except OSError:
         pass
@@ -124,7 +124,7 @@ def private_message (sender_num, target_num, message):
             if recipient is None:
                 sender.sendall("Client not found \n".encode())
                 return
-            full_message = ('[Private] client' + str(sender_num) + 'to client' + str(target_num) + ': ' + message + '\n')
+            full_message = ('[Private] client ' + str(sender_num) + ' to client ' + str(target_num) + ': ' + message + '\n')
             
             recipient.sendall(full_message.encode())
 

@@ -1,5 +1,7 @@
 import base64
 import os
+from io import StringIO
+import sys
 from socket import *
 import threading
 
@@ -23,7 +25,8 @@ def send_message():
 
     try:
         while running:
-            message = input('Enter message to server: ')
+
+            message = input()
 
             if not running:
                 break
@@ -39,13 +42,14 @@ def send_message():
                 if len(parts) == 3:
                     target = parts[1]
                     filename = parts[2]
+                    print(filename)
 
                     if target == 'all' or target.isdigit():
                         send_file(target, filename)
                     else:
                         print('Invalid client number')
                 else:
-                    print("Usage: /file client_number filepath")
+                    print("Usage: /file (client_number or all) filepath without quotes")
 
             else:
                 clientSocket.sendall((message + '\n').encode())
@@ -66,9 +70,9 @@ def send_message():
 def send_file(target, filepath):
     filepath = os.path.expanduser(filepath)
 
-    if not os.path.isfile(filepath):
-        print('File not found')
-        return
+    # if not os.path.isfile(filepath):
+    #     print('File not found')
+    #     return
 
     try:
         with open(filepath, 'rb') as file:
